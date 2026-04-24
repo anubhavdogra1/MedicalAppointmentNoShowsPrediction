@@ -47,6 +47,31 @@ Key takeaways:
 - **Accuracy is misleading on imbalanced data.** A naive "always predict Show" classifier hits 80% accuracy while being operationally useless. Precision, recall, and ROC-AUC are the metrics that matter here.
 - **Threshold tuning** is as important as model choice — a clinic can slide the decision threshold to match its actual capacity to call flagged patients.
 
+## Visualizations
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="images/class_distribution.png" alt="Class distribution" width="100%"><br>
+      <sub><b>Class distribution</b> — ~80% Show vs. ~20% NoShow, the imbalance that drives model choice and metric selection.</sub>
+    </td>
+    <td align="center">
+      <img src="images/roc_curve.png" alt="ROC curve" width="100%"><br>
+      <sub><b>ROC curve</b> — HistGradientBoosting achieves ROC-AUC ~0.73, near the known ceiling for this feature set.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="images/pr_curve.png" alt="Precision-Recall curve" width="100%"><br>
+      <sub><b>Precision–Recall curve</b> — the more informative view under class imbalance; shows the precision/recall trade-off as the threshold moves.</sub>
+    </td>
+    <td align="center">
+      <img src="images/confusion_matrix.png" alt="Confusion matrix" width="100%"><br>
+      <sub><b>Confusion matrix</b> — at the default threshold, the balanced model catches the majority of no-shows at the cost of more false positives.</sub>
+    </td>
+  </tr>
+</table>
+
 ## Repository contents
 
 ```
@@ -54,6 +79,8 @@ MedApptNoShows.csv         Source dataset (Kaggle)
 MedApptNoShows.ipynb       Full walkthrough notebook
 noshow_gbm.joblib          Trained GradientBoostingClassifier
 noshow_histgbm.joblib      Trained HistGradientBoostingClassifier (primary model)
+generate_plots.py          Regenerates the diagnostic plots in images/
+images/                    Rendered plots embedded in this README
 requirements.txt           Python dependencies
 ```
 
