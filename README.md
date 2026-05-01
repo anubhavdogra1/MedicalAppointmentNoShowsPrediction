@@ -88,7 +88,7 @@ requirements.txt           Python dependencies
 
 ```bash
 # 1. Clone the repo and enter it
-git clone <your-repo-url>
+git clone https://github.com/anubhavdogra1/MedicalAppointmentNoShowsPrediction
 cd MedicalAppointmentNoShows
 
 # 2. Install dependencies
